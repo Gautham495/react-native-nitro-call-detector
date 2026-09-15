@@ -20,7 +20,6 @@ buildscript {
 
   dependencies {
     classpath "com.android.tools.build:gradle:8.7.2"
-    // noinspection DifferentKotlinGradleVersion
     classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:${getExtOrDefault('kotlinVersion')}"
   }
 }
@@ -36,14 +35,15 @@ if (project.extensions.findByName("kotlin") == null) {
   apply plugin: "kotlin-android"
 }
 
-apply from: '../nitrogen/generated/android/nitrocalldetector+autolinking.gradle'
+apply from: '../nitrogen/generated/android/NitroCallDetector+autolinking.gradle'
 
 apply plugin: "com.facebook.react"
 
 android {
   namespace "com.margelo.nitro.nitrocalldetector"
 
-  compileSdkVersion getExtOrDefault("compileSdkVersion")
+  ndkVersion getExtOrDefault("ndkVersion")
+  compileSdkVersion getExtOrIntegerDefault("compileSdkVersion")
 
   defaultConfig {
     minSdkVersion getExtOrDefault("minSdkVersion")
