@@ -10,17 +10,19 @@ Pod::Spec.new do |s|
   s.license      = package["license"]
   s.authors      = package["author"]
 
-  s.platforms    = { :ios => min_ios_version_supported }
+  s.platforms    = { :ios => "16.1" }
   s.source       = { :git => "https://github.com/Gautham495/react-native-nitro-call-detector.git", :tag => "#{s.version}" }
 
   s.source_files = [
-    "ios/**/*.{swift}",
-    "ios/**/*.{m,mm}",
-    "cpp/**/*.{hpp,cpp}",
+    "ios/**/*.{swift,h,m,mm}",
+    "cpp/**/*.{hpp,cpp}"
   ]
 
-  s.dependency 'React-jsi'
-  s.dependency 'React-callinvoker'
+  s.pod_target_xcconfig = {
+    "DEFINES_MODULE" => "YES"
+  }
+
+  s.dependency "React-Core"
 
   load 'nitrogen/generated/ios/NitroCallDetector+autolinking.rb'
   add_nitrogen_files(s)

@@ -1,23 +1,23 @@
 {
-  "cxxNamespace": ["nitrocalldetector"],
+  "$schema": "https://nitro.margelo.com/nitro.schema.json",
+  "cxxNamespace": ["calldetector"],
   "ios": {
     "iosModuleName": "NitroCallDetector"
   },
   "android": {
-    "androidNamespace": ["nitrocalldetector"],
-    "androidCxxLibName": "nitrocalldetector"
+    "androidNamespace": ["calldetector"],
+    "androidCxxLibName": "NitroCallDetector"
   },
   "autolinking": {
-    "NitroCallDetector": {
+    "CallDetector": {
       "ios": {
         "language": "swift",
-        "implementationClassName": "NitroCallDetector"
+        "implementationClassName": "HybridCallDetector"
       },
       "android": {
         "language": "kotlin",
-        "implementationClassName": "NitroCallDetector"
+        "implementationClassName": "HybridCallDetector"
       }
     }
-  },
-  "ignorePaths": ["node_modules"]
+  }
 }
