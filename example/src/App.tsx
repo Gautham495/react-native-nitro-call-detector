@@ -3,16 +3,12 @@ import {
   Button,
   PermissionsAndroid,
   Platform,
-  SafeAreaView,
   ScrollView,
   StyleSheet,
   Text,
   View,
 } from 'react-native';
-import {
-  CallDetector,
-  type CallInfo,
-} from 'react-native-nitro-call-detector';
+import { CallDetector, type CallInfo } from 'react-native-nitro-call-detector';
 
 /**
  * Reference example.
@@ -53,7 +49,8 @@ export default function App() {
       PermissionsAndroid.PERMISSIONS.READ_PHONE_STATE,
       {
         title: 'Call detection',
-        message: 'Detects incoming and outgoing phone calls to trigger note-taking.',
+        message:
+          'Detects incoming and outgoing phone calls to trigger note-taking.',
         buttonPositive: 'OK',
       }
     );
@@ -64,7 +61,7 @@ export default function App() {
   };
 
   return (
-    <SafeAreaView style={styles.safe}>
+    <View style={styles.safe}>
       <ScrollView contentContainerStyle={styles.container}>
         <Text style={styles.h1}>Nitro Call Detector</Text>
         <Text style={styles.h2}>PSTN-only default · SHINE AI trigger</Text>
@@ -73,7 +70,10 @@ export default function App() {
           <Row label="Runtime granted" value={hasPermissions ? 'yes' : 'no'} />
           {!hasPermissions ? (
             <View style={styles.button}>
-              <Button title="Request READ_PHONE_STATE" onPress={requestPhoneState} />
+              <Button
+                title="Request READ_PHONE_STATE"
+                onPress={requestPhoneState}
+              />
             </View>
           ) : null}
         </Section>
@@ -98,7 +98,7 @@ export default function App() {
           )}
         </Section>
       </ScrollView>
-    </SafeAreaView>
+    </View>
   );
 }
 
@@ -109,17 +109,33 @@ function CallCard({ call }: { call: CallInfo }) {
       <Text style={styles.cardTitle}>{badge}</Text>
       <Row label="State" value={call.state} />
       <Row label="Type" value={call.type} />
-      {call.sourceApp ? <Row label="Source app" value={call.sourceApp} /> : null}
-      {call.remoteHandle ? <Row label="Remote" value={call.remoteHandle} /> : null}
-      <Row label="Started" value={new Date(call.startedAt).toLocaleTimeString()} />
+      {call.sourceApp ? (
+        <Row label="Source app" value={call.sourceApp} />
+      ) : null}
+      {call.remoteHandle ? (
+        <Row label="Remote" value={call.remoteHandle} />
+      ) : null}
+      <Row
+        label="Started"
+        value={new Date(call.startedAt).toLocaleTimeString()}
+      />
       {call.connectedAt ? (
-        <Row label="Connected" value={new Date(call.connectedAt).toLocaleTimeString()} />
+        <Row
+          label="Connected"
+          value={new Date(call.connectedAt).toLocaleTimeString()}
+        />
       ) : null}
     </View>
   );
 }
 
-function Section({ title, children }: { title: string; children: React.ReactNode }) {
+function Section({
+  title,
+  children,
+}: {
+  title: string;
+  children: React.ReactNode;
+}) {
   return (
     <View style={styles.section}>
       <Text style={styles.sectionTitle}>{title}</Text>
@@ -139,12 +155,18 @@ function Row({ label, value }: { label: string; value: string }) {
 
 function routeBadge(call: CallInfo): string {
   switch (call.sourceApp) {
-    case 'us.zoom.videomeetings':          return 'Zoom';
-    case 'com.microsoft.teams':            return 'Microsoft Teams';
-    case 'com.google.android.apps.tachyon': return 'Google Meet';
-    case 'net.whatsapp.WhatsApp':          return 'WhatsApp';
-    case 'org.thoughtcrime.securesms':     return 'Signal';
-    case 'org.telegram.messenger':         return 'Telegram';
+    case 'us.zoom.videomeetings':
+      return 'Zoom';
+    case 'com.microsoft.teams':
+      return 'Microsoft Teams';
+    case 'com.google.android.apps.tachyon':
+      return 'Google Meet';
+    case 'net.whatsapp.WhatsApp':
+      return 'WhatsApp';
+    case 'org.thoughtcrime.securesms':
+      return 'Signal';
+    case 'org.telegram.messenger':
+      return 'Telegram';
     default:
       if (call.type === 'pstn') return 'Phone call';
       if (call.type === 'voip') return call.sourceApp ?? 'VoIP';
@@ -160,7 +182,7 @@ function formatEvent(call: CallInfo): string {
 }
 
 const styles = StyleSheet.create({
-  safe: { flex: 1, backgroundColor: '#0b0b0e' },
+  safe: { flex: 1, backgroundColor: '#0b0b0e', paddingTop: 50 },
   container: { padding: 20, paddingBottom: 40 },
   h1: { fontSize: 26, fontWeight: '700', color: '#fff' },
   h2: { fontSize: 13, color: '#8a8a95', marginBottom: 24 },

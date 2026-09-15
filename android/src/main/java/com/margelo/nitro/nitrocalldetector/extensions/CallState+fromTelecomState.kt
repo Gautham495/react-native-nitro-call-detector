@@ -8,11 +8,9 @@ import com.margelo.nitro.nitrocalldetector.CallState
  *
  * Telecom has more granular states than we expose (holding, ringing,
  * pulling, connecting, selecting phone account, audio processing…).
- * We collapse them to the four states the JS API cares about — the
- * subtleties like hold/ringing are not the point of this library.
- * Add a state to the JS API if a real use case appears.
+ * We collapse them to the four states the JS API cares about.
  */
-internal fun CallState.Companion.fromTelecomState(state: Int): CallState = when (state) {
+internal fun callStateFromTelecomState(state: Int): CallState = when (state) {
   Call.STATE_NEW,
   Call.STATE_RINGING -> CallState.INCOMING
   Call.STATE_CONNECTING,

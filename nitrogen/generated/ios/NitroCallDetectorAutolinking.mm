@@ -10,7 +10,7 @@
 #import "NitroCallDetector-Swift-Cxx-Umbrella.hpp"
 #import <type_traits>
 
-#include "HybridCallDetectorSpecSwift.hpp"
+#include "HybridNitroCallDetectorSpecSwift.hpp"
 
 @interface NitroCallDetectorAutolinking : NSObject
 @end
@@ -19,12 +19,12 @@
 
 + (void) load {
   using namespace margelo::nitro;
-  using namespace margelo::nitro::calldetector;
+  using namespace margelo::nitro::nitrocalldetector;
 
   HybridObjectRegistry::registerHybridObjectConstructor(
-    "CallDetector",
+    "NitroCallDetector",
     []() -> std::shared_ptr<HybridObject> {
-      std::shared_ptr<HybridCallDetectorSpec> hybridObject = NitroCallDetector::NitroCallDetectorAutolinking::createCallDetector();
+      std::shared_ptr<HybridNitroCallDetectorSpec> hybridObject = NitroCallDetector::NitroCallDetectorAutolinking::createNitroCallDetector();
       return hybridObject;
     }
   );

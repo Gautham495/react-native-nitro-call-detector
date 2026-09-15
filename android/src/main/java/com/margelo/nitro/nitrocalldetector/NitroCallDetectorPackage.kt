@@ -32,7 +32,7 @@ class NitroCallDetectorPackage : BaseReactPackage() {
 
     companion object {
         init {
-            System.loadLibrary("nitrocalldetector")
+            System.loadLibrary("NitroCallDetector")
         }
     }
 }

@@ -23,7 +23,7 @@
 #error NitroModules cannot be found! Are you sure you installed NitroModules properly?
 #endif
 
-namespace margelo::nitro::calldetector {
+namespace margelo::nitro::nitrocalldetector {
 
   /**
    * An enum which can be represented as a JavaScript union (CallState).
@@ -35,30 +35,30 @@ namespace margelo::nitro::calldetector {
     DISCONNECTED      SWIFT_NAME(disconnected) = 3,
   } CLOSED_ENUM;
 
-} // namespace margelo::nitro::calldetector
+} // namespace margelo::nitro::nitrocalldetector
 
 namespace margelo::nitro {
 
   // C++ CallState <> JS CallState (union)
   template <>
-  struct JSIConverter<margelo::nitro::calldetector::CallState> final {
-    static inline margelo::nitro::calldetector::CallState fromJSI(jsi::Runtime& runtime, const jsi::Value& arg) {
+  struct JSIConverter<margelo::nitro::nitrocalldetector::CallState> final {
+    static inline margelo::nitro::nitrocalldetector::CallState fromJSI(jsi::Runtime& runtime, const jsi::Value& arg) {
       std::string unionValue = JSIConverter<std::string>::fromJSI(runtime, arg);
       switch (hashString(unionValue.c_str(), unionValue.size())) {
-        case hashString("incoming"): return margelo::nitro::calldetector::CallState::INCOMING;
-        case hashString("dialing"): return margelo::nitro::calldetector::CallState::DIALING;
-        case hashString("connected"): return margelo::nitro::calldetector::CallState::CONNECTED;
-        case hashString("disconnected"): return margelo::nitro::calldetector::CallState::DISCONNECTED;
+        case hashString("incoming"): return margelo::nitro::nitrocalldetector::CallState::INCOMING;
+        case hashString("dialing"): return margelo::nitro::nitrocalldetector::CallState::DIALING;
+        case hashString("connected"): return margelo::nitro::nitrocalldetector::CallState::CONNECTED;
+        case hashString("disconnected"): return margelo::nitro::nitrocalldetector::CallState::DISCONNECTED;
         default: [[unlikely]]
           throw std::invalid_argument("Cannot convert \"" + unionValue + "\" to enum CallState - invalid value!");
       }
     }
-    static inline jsi::Value toJSI(jsi::Runtime& runtime, margelo::nitro::calldetector::CallState arg) {
+    static inline jsi::Value toJSI(jsi::Runtime& runtime, margelo::nitro::nitrocalldetector::CallState arg) {
       switch (arg) {
-        case margelo::nitro::calldetector::CallState::INCOMING: return JSIConverter<std::string>::toJSI(runtime, "incoming");
-        case margelo::nitro::calldetector::CallState::DIALING: return JSIConverter<std::string>::toJSI(runtime, "dialing");
-        case margelo::nitro::calldetector::CallState::CONNECTED: return JSIConverter<std::string>::toJSI(runtime, "connected");
-        case margelo::nitro::calldetector::CallState::DISCONNECTED: return JSIConverter<std::string>::toJSI(runtime, "disconnected");
+        case margelo::nitro::nitrocalldetector::CallState::INCOMING: return JSIConverter<std::string>::toJSI(runtime, "incoming");
+        case margelo::nitro::nitrocalldetector::CallState::DIALING: return JSIConverter<std::string>::toJSI(runtime, "dialing");
+        case margelo::nitro::nitrocalldetector::CallState::CONNECTED: return JSIConverter<std::string>::toJSI(runtime, "connected");
+        case margelo::nitro::nitrocalldetector::CallState::DISCONNECTED: return JSIConverter<std::string>::toJSI(runtime, "disconnected");
         default: [[unlikely]]
           throw std::invalid_argument("Cannot convert CallState to JS - invalid value: "
                                     + std::to_string(static_cast<int>(arg)) + "!");

@@ -13,11 +13,11 @@
 namespace NitroCallDetector { class HybridNitroCallDetectorSpec_cxx; }
 
 // Forward declaration of `CallInfo` to properly resolve imports.
-namespace margelo::nitro::calldetector { struct CallInfo; }
+namespace margelo::nitro::nitrocalldetector { struct CallInfo; }
 // Forward declaration of `CallType` to properly resolve imports.
-namespace margelo::nitro::calldetector { enum class CallType; }
+namespace margelo::nitro::nitrocalldetector { enum class CallType; }
 // Forward declaration of `CallState` to properly resolve imports.
-namespace margelo::nitro::calldetector { enum class CallState; }
+namespace margelo::nitro::nitrocalldetector { enum class CallState; }
 
 #include "CallInfo.hpp"
 #include <vector>
@@ -29,7 +29,7 @@ namespace margelo::nitro::calldetector { enum class CallState; }
 
 #include "NitroCallDetector-Swift-Cxx-Umbrella.hpp"
 
-namespace margelo::nitro::calldetector {
+namespace margelo::nitro::nitrocalldetector {
 
   /**
    * The C++ part of HybridNitroCallDetectorSpec_cxx.swift.
@@ -122,4 +122,4 @@ namespace margelo::nitro::calldetector {
     NitroCallDetector::HybridNitroCallDetectorSpec_cxx _swiftPart;
   };
 
-} // namespace margelo::nitro::calldetector
+} // namespace margelo::nitro::nitrocalldetector

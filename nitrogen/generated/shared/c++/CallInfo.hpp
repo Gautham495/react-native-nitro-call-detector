@@ -29,16 +29,16 @@
 #endif
 
 // Forward declaration of `CallType` to properly resolve imports.
-namespace margelo::nitro::calldetector { enum class CallType; }
+namespace margelo::nitro::nitrocalldetector { enum class CallType; }
 // Forward declaration of `CallState` to properly resolve imports.
-namespace margelo::nitro::calldetector { enum class CallState; }
+namespace margelo::nitro::nitrocalldetector { enum class CallState; }
 
 #include <string>
 #include "CallType.hpp"
 #include "CallState.hpp"
 #include <optional>
 
-namespace margelo::nitro::calldetector {
+namespace margelo::nitro::nitrocalldetector {
 
   /**
    * A struct which can be represented as a JavaScript object (CallInfo).
@@ -61,30 +61,30 @@ namespace margelo::nitro::calldetector {
     friend bool operator==(const CallInfo& lhs, const CallInfo& rhs) = default;
   };
 
-} // namespace margelo::nitro::calldetector
+} // namespace margelo::nitro::nitrocalldetector
 
 namespace margelo::nitro {
 
   // C++ CallInfo <> JS CallInfo (object)
   template <>
-  struct JSIConverter<margelo::nitro::calldetector::CallInfo> final {
-    static inline margelo::nitro::calldetector::CallInfo fromJSI(jsi::Runtime& runtime, const jsi::Value& arg) {
+  struct JSIConverter<margelo::nitro::nitrocalldetector::CallInfo> final {
+    static inline margelo::nitro::nitrocalldetector::CallInfo fromJSI(jsi::Runtime& runtime, const jsi::Value& arg) {
       jsi::Object obj = arg.asObject(runtime);
-      return margelo::nitro::calldetector::CallInfo(
+      return margelo::nitro::nitrocalldetector::CallInfo(
         JSIConverter<std::string>::fromJSI(runtime, obj.getProperty(runtime, PropNameIDCache::get(runtime, "id"))),
-        JSIConverter<margelo::nitro::calldetector::CallType>::fromJSI(runtime, obj.getProperty(runtime, PropNameIDCache::get(runtime, "type"))),
-        JSIConverter<margelo::nitro::calldetector::CallState>::fromJSI(runtime, obj.getProperty(runtime, PropNameIDCache::get(runtime, "state"))),
+        JSIConverter<margelo::nitro::nitrocalldetector::CallType>::fromJSI(runtime, obj.getProperty(runtime, PropNameIDCache::get(runtime, "type"))),
+        JSIConverter<margelo::nitro::nitrocalldetector::CallState>::fromJSI(runtime, obj.getProperty(runtime, PropNameIDCache::get(runtime, "state"))),
         JSIConverter<std::optional<std::string>>::fromJSI(runtime, obj.getProperty(runtime, PropNameIDCache::get(runtime, "remoteHandle"))),
         JSIConverter<std::optional<std::string>>::fromJSI(runtime, obj.getProperty(runtime, PropNameIDCache::get(runtime, "sourceApp"))),
         JSIConverter<double>::fromJSI(runtime, obj.getProperty(runtime, PropNameIDCache::get(runtime, "startedAt"))),
         JSIConverter<std::optional<double>>::fromJSI(runtime, obj.getProperty(runtime, PropNameIDCache::get(runtime, "connectedAt")))
       );
     }
-    static inline jsi::Value toJSI(jsi::Runtime& runtime, const margelo::nitro::calldetector::CallInfo& arg) {
+    static inline jsi::Value toJSI(jsi::Runtime& runtime, const margelo::nitro::nitrocalldetector::CallInfo& arg) {
       jsi::Object obj(runtime);
       obj.setProperty(runtime, PropNameIDCache::get(runtime, "id"), JSIConverter<std::string>::toJSI(runtime, arg.id));
-      obj.setProperty(runtime, PropNameIDCache::get(runtime, "type"), JSIConverter<margelo::nitro::calldetector::CallType>::toJSI(runtime, arg.type));
-      obj.setProperty(runtime, PropNameIDCache::get(runtime, "state"), JSIConverter<margelo::nitro::calldetector::CallState>::toJSI(runtime, arg.state));
+      obj.setProperty(runtime, PropNameIDCache::get(runtime, "type"), JSIConverter<margelo::nitro::nitrocalldetector::CallType>::toJSI(runtime, arg.type));
+      obj.setProperty(runtime, PropNameIDCache::get(runtime, "state"), JSIConverter<margelo::nitro::nitrocalldetector::CallState>::toJSI(runtime, arg.state));
       obj.setProperty(runtime, PropNameIDCache::get(runtime, "remoteHandle"), JSIConverter<std::optional<std::string>>::toJSI(runtime, arg.remoteHandle));
       obj.setProperty(runtime, PropNameIDCache::get(runtime, "sourceApp"), JSIConverter<std::optional<std::string>>::toJSI(runtime, arg.sourceApp));
       obj.setProperty(runtime, PropNameIDCache::get(runtime, "startedAt"), JSIConverter<double>::toJSI(runtime, arg.startedAt));
@@ -100,8 +100,8 @@ namespace margelo::nitro {
         return false;
       }
       if (!JSIConverter<std::string>::canConvert(runtime, obj.getProperty(runtime, PropNameIDCache::get(runtime, "id")))) return false;
-      if (!JSIConverter<margelo::nitro::calldetector::CallType>::canConvert(runtime, obj.getProperty(runtime, PropNameIDCache::get(runtime, "type")))) return false;
-      if (!JSIConverter<margelo::nitro::calldetector::CallState>::canConvert(runtime, obj.getProperty(runtime, PropNameIDCache::get(runtime, "state")))) return false;
+      if (!JSIConverter<margelo::nitro::nitrocalldetector::CallType>::canConvert(runtime, obj.getProperty(runtime, PropNameIDCache::get(runtime, "type")))) return false;
+      if (!JSIConverter<margelo::nitro::nitrocalldetector::CallState>::canConvert(runtime, obj.getProperty(runtime, PropNameIDCache::get(runtime, "state")))) return false;
       if (!JSIConverter<std::optional<std::string>>::canConvert(runtime, obj.getProperty(runtime, PropNameIDCache::get(runtime, "remoteHandle")))) return false;
       if (!JSIConverter<std::optional<std::string>>::canConvert(runtime, obj.getProperty(runtime, PropNameIDCache::get(runtime, "sourceApp")))) return false;
       if (!JSIConverter<double>::canConvert(runtime, obj.getProperty(runtime, PropNameIDCache::get(runtime, "startedAt")))) return false;

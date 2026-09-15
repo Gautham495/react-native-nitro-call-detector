@@ -21,7 +21,7 @@
 #include "JCallState.hpp"
 #include <optional>
 
-namespace margelo::nitro::calldetector {
+namespace margelo::nitro::nitrocalldetector {
 
   using namespace facebook;
 
@@ -31,7 +31,7 @@ namespace margelo::nitro::calldetector {
    */
   struct JFunc_void_CallInfo: public jni::JavaClass<JFunc_void_CallInfo> {
   public:
-    static constexpr auto kJavaDescriptor = "Lcom/margelo/nitro/calldetector/Func_void_CallInfo;";
+    static constexpr auto kJavaDescriptor = "Lcom/margelo/nitro/nitrocalldetector/Func_void_CallInfo;";
 
   public:
     /**
@@ -67,7 +67,7 @@ namespace margelo::nitro::calldetector {
     }
 
   public:
-    static constexpr auto kJavaDescriptor = "Lcom/margelo/nitro/calldetector/Func_void_CallInfo_cxx;";
+    static constexpr auto kJavaDescriptor = "Lcom/margelo/nitro/nitrocalldetector/Func_void_CallInfo_cxx;";
     static void registerNatives() {
       registerHybrid({makeNativeMethod("invoke_cxx", JFunc_void_CallInfo_cxx::invoke_cxx)});
     }
@@ -80,4 +80,4 @@ namespace margelo::nitro::calldetector {
     std::function<void(const CallInfo& /* call */)> _func;
   };
 
-} // namespace margelo::nitro::calldetector
+} // namespace margelo::nitro::nitrocalldetector

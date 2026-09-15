@@ -9,13 +9,13 @@
 
 // Forward declarations of C++ defined types
 // Forward declaration of `CallInfo` to properly resolve imports.
-namespace margelo::nitro::calldetector { struct CallInfo; }
+namespace margelo::nitro::nitrocalldetector { struct CallInfo; }
 // Forward declaration of `CallState` to properly resolve imports.
-namespace margelo::nitro::calldetector { enum class CallState; }
+namespace margelo::nitro::nitrocalldetector { enum class CallState; }
 // Forward declaration of `CallType` to properly resolve imports.
-namespace margelo::nitro::calldetector { enum class CallType; }
+namespace margelo::nitro::nitrocalldetector { enum class CallType; }
 // Forward declaration of `HybridNitroCallDetectorSpec` to properly resolve imports.
-namespace margelo::nitro::calldetector { class HybridNitroCallDetectorSpec; }
+namespace margelo::nitro::nitrocalldetector { class HybridNitroCallDetectorSpec; }
 
 // Include C++ defined types
 #include "CallInfo.hpp"

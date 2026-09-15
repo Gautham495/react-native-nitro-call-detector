@@ -14,13 +14,13 @@
 #endif
 
 // Forward declaration of `CallInfo` to properly resolve imports.
-namespace margelo::nitro::calldetector { struct CallInfo; }
+namespace margelo::nitro::nitrocalldetector { struct CallInfo; }
 
 #include "CallInfo.hpp"
 #include <vector>
 #include <functional>
 
-namespace margelo::nitro::calldetector {
+namespace margelo::nitro::nitrocalldetector {
 
   using namespace margelo::nitro;
 
@@ -66,4 +66,4 @@ namespace margelo::nitro::calldetector {
       static constexpr auto TAG = "NitroCallDetector";
   };
 
-} // namespace margelo::nitro::calldetector
+} // namespace margelo::nitro::nitrocalldetector

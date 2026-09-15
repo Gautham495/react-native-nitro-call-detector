@@ -10,7 +10,7 @@
 #include <fbjni/fbjni.h>
 #include "CallState.hpp"
 
-namespace margelo::nitro::calldetector {
+namespace margelo::nitro::nitrocalldetector {
 
   using namespace facebook;
 
@@ -19,7 +19,7 @@ namespace margelo::nitro::calldetector {
    */
   struct JCallState final: public jni::JavaClass<JCallState> {
   public:
-    static constexpr auto kJavaDescriptor = "Lcom/margelo/nitro/calldetector/CallState;";
+    static constexpr auto kJavaDescriptor = "Lcom/margelo/nitro/nitrocalldetector/CallState;";
 
   public:
     /**
@@ -61,4 +61,4 @@ namespace margelo::nitro::calldetector {
     }
   };
 
-} // namespace margelo::nitro::calldetector
+} // namespace margelo::nitro::nitrocalldetector

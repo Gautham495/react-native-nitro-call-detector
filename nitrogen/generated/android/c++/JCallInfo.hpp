@@ -17,7 +17,7 @@
 #include <optional>
 #include <string>
 
-namespace margelo::nitro::calldetector {
+namespace margelo::nitro::nitrocalldetector {
 
   using namespace facebook;
 
@@ -26,7 +26,7 @@ namespace margelo::nitro::calldetector {
    */
   struct JCallInfo final: public jni::JavaClass<JCallInfo> {
   public:
-    static constexpr auto kJavaDescriptor = "Lcom/margelo/nitro/calldetector/CallInfo;";
+    static constexpr auto kJavaDescriptor = "Lcom/margelo/nitro/nitrocalldetector/CallInfo;";
 
   public:
     /**
@@ -83,4 +83,4 @@ namespace margelo::nitro::calldetector {
     }
   };
 
-} // namespace margelo::nitro::calldetector
+} // namespace margelo::nitro::nitrocalldetector

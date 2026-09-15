@@ -5,7 +5,7 @@
 /// Copyright © Marc Rousavy @ Margelo
 ///
 
-package com.margelo.nitro.calldetector
+package com.margelo.nitro.nitrocalldetector
 
 import android.util.Log
 

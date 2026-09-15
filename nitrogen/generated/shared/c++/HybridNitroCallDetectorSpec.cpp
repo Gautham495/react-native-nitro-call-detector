@@ -7,7 +7,7 @@
 
 #include "HybridNitroCallDetectorSpec.hpp"
 
-namespace margelo::nitro::calldetector {
+namespace margelo::nitro::nitrocalldetector {
 
   void HybridNitroCallDetectorSpec::loadHybridMethods() {
     // load base methods/properties
@@ -22,4 +22,4 @@ namespace margelo::nitro::calldetector {
     });
   }
 
-} // namespace margelo::nitro::calldetector
+} // namespace margelo::nitro::nitrocalldetector

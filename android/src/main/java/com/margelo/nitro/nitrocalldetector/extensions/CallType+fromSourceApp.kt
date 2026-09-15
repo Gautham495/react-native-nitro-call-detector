@@ -15,7 +15,7 @@ import com.margelo.nitro.nitrocalldetector.CallType
  * rather than guessing. This happens with some self-managed
  * ConnectionServices that don't expose a PhoneAccount.
  */
-internal fun CallType.Companion.fromSourceApp(sourceApp: String?): CallType {
+internal fun callTypeFromSourceApp(sourceApp: String?): CallType {
   if (sourceApp == null) {
     return CallType.UNKNOWN
   }

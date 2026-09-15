@@ -23,7 +23,7 @@
 #error NitroModules cannot be found! Are you sure you installed NitroModules properly?
 #endif
 
-namespace margelo::nitro::calldetector {
+namespace margelo::nitro::nitrocalldetector {
 
   /**
    * An enum which can be represented as a JavaScript union (CallType).
@@ -34,28 +34,28 @@ namespace margelo::nitro::calldetector {
     UNKNOWN      SWIFT_NAME(unknown) = 2,
   } CLOSED_ENUM;
 
-} // namespace margelo::nitro::calldetector
+} // namespace margelo::nitro::nitrocalldetector
 
 namespace margelo::nitro {
 
   // C++ CallType <> JS CallType (union)
   template <>
-  struct JSIConverter<margelo::nitro::calldetector::CallType> final {
-    static inline margelo::nitro::calldetector::CallType fromJSI(jsi::Runtime& runtime, const jsi::Value& arg) {
+  struct JSIConverter<margelo::nitro::nitrocalldetector::CallType> final {
+    static inline margelo::nitro::nitrocalldetector::CallType fromJSI(jsi::Runtime& runtime, const jsi::Value& arg) {
       std::string unionValue = JSIConverter<std::string>::fromJSI(runtime, arg);
       switch (hashString(unionValue.c_str(), unionValue.size())) {
-        case hashString("pstn"): return margelo::nitro::calldetector::CallType::PSTN;
-        case hashString("voip"): return margelo::nitro::calldetector::CallType::VOIP;
-        case hashString("unknown"): return margelo::nitro::calldetector::CallType::UNKNOWN;
+        case hashString("pstn"): return margelo::nitro::nitrocalldetector::CallType::PSTN;
+        case hashString("voip"): return margelo::nitro::nitrocalldetector::CallType::VOIP;
+        case hashString("unknown"): return margelo::nitro::nitrocalldetector::CallType::UNKNOWN;
         default: [[unlikely]]
           throw std::invalid_argument("Cannot convert \"" + unionValue + "\" to enum CallType - invalid value!");
       }
     }
-    static inline jsi::Value toJSI(jsi::Runtime& runtime, margelo::nitro::calldetector::CallType arg) {
+    static inline jsi::Value toJSI(jsi::Runtime& runtime, margelo::nitro::nitrocalldetector::CallType arg) {
       switch (arg) {
-        case margelo::nitro::calldetector::CallType::PSTN: return JSIConverter<std::string>::toJSI(runtime, "pstn");
-        case margelo::nitro::calldetector::CallType::VOIP: return JSIConverter<std::string>::toJSI(runtime, "voip");
-        case margelo::nitro::calldetector::CallType::UNKNOWN: return JSIConverter<std::string>::toJSI(runtime, "unknown");
+        case margelo::nitro::nitrocalldetector::CallType::PSTN: return JSIConverter<std::string>::toJSI(runtime, "pstn");
+        case margelo::nitro::nitrocalldetector::CallType::VOIP: return JSIConverter<std::string>::toJSI(runtime, "voip");
+        case margelo::nitro::nitrocalldetector::CallType::UNKNOWN: return JSIConverter<std::string>::toJSI(runtime, "unknown");
         default: [[unlikely]]
           throw std::invalid_argument("Cannot convert CallType to JS - invalid value: "
                                     + std::to_string(static_cast<int>(arg)) + "!");

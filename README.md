@@ -12,10 +12,10 @@
 
 > [!NOTE]
 >
-> - This library was originally created for [**SHINE AI**](https://github.com/Gautham495), where sales reps hop between scheduled Zoom / Teams / Meet meetings, unscheduled WhatsApp calls with buyers, and plain phone calls with the plant floor — and we needed to prompt "want SHINE to join and take notes?" no matter which one they picked up.
+> - This library was originally created for my work app, where we needed to prompt "want our app to join and take notes?" no matter which one they picked up.
 > - We looked at rolling our own `CXCallObserver` bridge and an `InCallService` and quickly ran out of afternoon. Every existing library on npm either only did PSTN, only did iOS, or wrapped a deprecated API that shipped before ConnectionService self-managed calls existed. Nothing gave us **PSTN + optional VoIP in one API, on both platforms, without polluting your Play Store submission**.
 > - **A calling app is a scary thing to ship by accident.** The moment your `AndroidManifest.xml` declares an `InCallService`, Google Play treats you as a calling app — the same category as full-blown dialers — even if all you want is "tell me when a call starts." Every third-party library that ships a manifest with telephony declarations forces that category onto every host app that installs it. This library ships an **empty** Android manifest. You opt in by adding a few lines to your own app manifest — and you only add the VoIP piece if you actually want it.
-> - **A missed call event means a missed meeting.** If the rep gets on the call before we notice, SHINE joins 30 seconds late, misses the opening context, and the summary is worse. Call detection is the trigger for the whole recording / joining / transcription pipeline downstream, so it has to be **fast, synchronous, and never miss a state change**.
+> - **A missed call event means a missed meeting.** If the rep gets on the call before we notice, our app joins 30 seconds late, misses the opening context, and the summary is worse. Call detection is the trigger for the whole recording / joining / transcription pipeline downstream, so it has to be **fast, synchronous, and never miss a state change**.
 >
 > **What you get out of the box:**
 >
@@ -36,10 +36,26 @@
 > - **No meeting URL extraction.** iOS sandboxing and Android app isolation forbid reading data out of Zoom/Teams/Meet. For scheduled meetings, pair with a calendar integration; for ad-hoc meetings, prompt the user to paste.
 > - **No runtime permission requester.** Use `PermissionsAndroid` from React Native, or `react-native-permissions`, or your own module. Then call `CallDetector.refreshPermissions()`. One less activity in your manifest, one less thing Google reviewers see.
 > - **No call recording.** For long-form microphone capture that survives interruptions, use [`react-native-nitro-audio-anvil`](https://github.com/Gautham495/react-native-nitro-audio-anvil). This library is the trigger; Anvil is the recorder.
-> - **No screen-share, remote-access or "scam shield" signals.** Compose separate detectors if you need them. This one stays focused.
 > - **No detection of non-CallKit / non-ConnectionService VoIP.** A handful of older or regional apps route audio without registering with the OS call framework. They are invisible to any observer-based approach. Platform limitation, not a bug.
 >
 > If your app needs to know the second a call starts, on both platforms, without lighting up Google Play's calling-app review — this is the detector.
+
+## 🎥 Demo
+
+<table>
+  <tr>
+    <th align="center">🍏 iOS Demo</th>
+    <th align="center">🤖 Android Demo</th>
+  </tr>
+  <tr>
+    <td align="center">
+    <img src="./docs/img/iOS.png" width="300" alt="Demo png" />
+    </td>
+     <td align="center">
+    <img src="./docs/img/android.png" width="300" alt="Demo png" />
+    </td>
+  </tr>
+</table>
 
 ---
 
@@ -62,31 +78,31 @@ Then follow **[Android setup](./docs/android-setup.md)** to add the manifest dec
 
 ## 🧠 Overview
 
-| Feature                     | Implementation                                                                     |
-| --------------------------- | ---------------------------------------------------------------------------------- |
-| iOS backend                 | `CXCallObserver` on the main queue                                                 |
-| Android backend (PSTN)      | `TelephonyCallback` (API 31+) / `PhoneStateListener` (older)                       |
-| Android backend (VoIP)      | `InCallService`, **opt-in via host app manifest**                                  |
-| PSTN detection              | ✅ Both platforms, no manifest changes on iOS                                      |
-| VoIP detection              | ✅ iOS (bundled with PSTN via CallKit) · ✅ Android with manifest opt-in           |
-| Source app identification   | Android VoIP mode only — package name of the hosting app                           |
-| State transitions           | `incoming` → `dialing` → `connected` → `disconnected`, one event each              |
-| Sync queries                | `isInCall()`, `getActiveCalls()` — safe from render                                |
-| Event stream                | `addCallListener(cb) → unsubscribe`, JS-thread delivery                            |
-| Runtime permissions         | Handled by the host app (`PermissionsAndroid` etc). Library provides `refreshPermissions()` to reactivate the backend after a grant. |
-| Library manifest            | Empty. Nothing is added to your app unless you declare it yourself.                |
-| Threading                   | One owner thread per platform, no locks, no JS-thread blocking                     |
+| Feature                   | Implementation                                                                                                                       |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| iOS backend               | `CXCallObserver` on the main queue                                                                                                   |
+| Android backend (PSTN)    | `TelephonyCallback` (API 31+) / `PhoneStateListener` (older)                                                                         |
+| Android backend (VoIP)    | `InCallService`, **opt-in via host app manifest**                                                                                    |
+| PSTN detection            | ✅ Both platforms, no manifest changes on iOS                                                                                        |
+| VoIP detection            | ✅ iOS (bundled with PSTN via CallKit) · ✅ Android with manifest opt-in                                                             |
+| Source app identification | Android VoIP mode only — package name of the hosting app                                                                             |
+| State transitions         | `incoming` → `dialing` → `connected` → `disconnected`, one event each                                                                |
+| Sync queries              | `isInCall()`, `getActiveCalls()` — safe from render                                                                                  |
+| Event stream              | `addCallListener(cb) → unsubscribe`, JS-thread delivery                                                                              |
+| Runtime permissions       | Handled by the host app (`PermissionsAndroid` etc). Library provides `refreshPermissions()` to reactivate the backend after a grant. |
+| Library manifest          | Empty. Nothing is added to your app unless you declare it yourself.                                                                  |
+| Threading                 | One owner thread per platform, no locks, no JS-thread blocking                                                                       |
 
 ---
 
 ## 📚 Documentation
 
-| Doc                                          | When to read                                                                                       |
-| -------------------------------------------- | -------------------------------------------------------------------------------------------------- |
-| [Android setup](./docs/android-setup.md)     | **Read first.** Manifest snippets for PSTN-only and PSTN+VoIP, plus Play Store readiness notes.    |
-| [iOS quirks](./docs/ios-quirks.md)           | Before shipping on iOS — CallKit's opaque observer, why `type` is `unknown`, background behaviour  |
-| [OEM quirks](./docs/oem-quirks.md)           | Before shipping on Android — the "Calling accounts" toggle Xiaomi/Vivo/Oppo/Realme hide            |
-| [Troubleshooting](./docs/troubleshooting.md) | When something breaks — symptom-first debugging                                                    |
+| Doc                                          | When to read                                                                                      |
+| -------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| [Android setup](./docs/android-setup.md)     | **Read first.** Manifest snippets for PSTN-only and PSTN+VoIP, plus Play Store readiness notes.   |
+| [iOS quirks](./docs/ios-quirks.md)           | Before shipping on iOS — CallKit's opaque observer, why `type` is `unknown`, background behaviour |
+| [OEM quirks](./docs/oem-quirks.md)           | Before shipping on Android — the "Calling accounts" toggle Xiaomi/Vivo/Oppo/Realme hide           |
+| [Troubleshooting](./docs/troubleshooting.md) | When something breaks — symptom-first debugging                                                   |
 
 ---
 
@@ -106,7 +122,7 @@ if (CallDetector.isInCall()) {
 const unsubscribe = CallDetector.addCallListener((call) => {
   switch (call.state) {
     case 'incoming':
-      // Prompt: "SHINE detected an incoming call — take notes?"
+      // Prompt: "Our App detected an incoming call — take notes?"
       break;
     case 'connected':
       // Start local backup recording, dispatch the bot
@@ -147,10 +163,14 @@ CallDetector.addCallListener((call) => {
   if (call.state !== 'connected') return;
 
   switch (call.sourceApp) {
-    case 'us.zoom.videomeetings':      return startZoomFlow();
-    case 'com.microsoft.teams':        return startTeamsFlow();
-    case 'net.whatsapp.WhatsApp':      return startWhatsAppFlow();
-    default:                           return startGenericFlow(call);
+    case 'us.zoom.videomeetings':
+      return startZoomFlow();
+    case 'com.microsoft.teams':
+      return startTeamsFlow();
+    case 'net.whatsapp.WhatsApp':
+      return startWhatsAppFlow();
+    default:
+      return startGenericFlow(call);
   }
 });
 ```
@@ -214,47 +234,47 @@ interface CallInfo {
   readonly type: 'pstn' | 'voip' | 'unknown';
   readonly state: 'incoming' | 'dialing' | 'connected' | 'disconnected';
   readonly remoteHandle?: string; // phone number or SIP URI, best-effort
-  readonly sourceApp?: string;    // Android VoIP mode only, e.g. "us.zoom.videomeetings"
-  readonly startedAt: number;     // ms since epoch
-  readonly connectedAt?: number;  // ms since epoch, set when state → connected
+  readonly sourceApp?: string; // Android VoIP mode only, e.g. "us.zoom.videomeetings"
+  readonly startedAt: number; // ms since epoch
+  readonly connectedAt?: number; // ms since epoch, set when state → connected
 }
 ```
 
 ### Field availability
 
-| Field          | iOS                          | Android PSTN mode                                             | Android VoIP mode (opt-in)                           |
-| -------------- | ---------------------------- | ------------------------------------------------------------- | ---------------------------------------------------- |
-| `id`           | ✅ `CXCall.uuid`             | ✅ generated                                                  | ✅ telecom `Call` hashCode                           |
-| `type`         | ⚠️ almost always `unknown`   | ✅ always `pstn`                                              | ✅ `pstn` or `voip`, inferred from `sourceApp`       |
-| `state`        | ✅                           | ✅                                                            | ✅                                                   |
-| `remoteHandle` | ❌ CallKit hides it          | ⚠️ with `READ_PHONE_STATE` on Android <12; needs `READ_CALL_LOG` on Android 12+ | ✅ for VoIP; ⚠️ same restriction as PSTN mode        |
-| `sourceApp`    | ❌ CallKit hides it          | ❌ not observed in PSTN mode                                  | ✅ package name of the hosting app                   |
+| Field          | iOS                        | Android PSTN mode                                                               | Android VoIP mode (opt-in)                     |
+| -------------- | -------------------------- | ------------------------------------------------------------------------------- | ---------------------------------------------- |
+| `id`           | ✅ `CXCall.uuid`           | ✅ generated                                                                    | ✅ telecom `Call` hashCode                     |
+| `type`         | ⚠️ almost always `unknown` | ✅ always `pstn`                                                                | ✅ `pstn` or `voip`, inferred from `sourceApp` |
+| `state`        | ✅                         | ✅                                                                              | ✅                                             |
+| `remoteHandle` | ❌ CallKit hides it        | ⚠️ with `READ_PHONE_STATE` on Android <12; needs `READ_CALL_LOG` on Android 12+ | ✅ for VoIP; ⚠️ same restriction as PSTN mode  |
+| `sourceApp`    | ❌ CallKit hides it        | ❌ not observed in PSTN mode                                                    | ✅ package name of the hosting app             |
 
 ---
 
 ## 🎯 What's actually detected
 
-| App                | iOS                | Android PSTN mode | Android VoIP mode (opt-in)                    |
-| ------------------ | ------------------ | ----------------- | --------------------------------------------- |
-| Cellular / PSTN    | ✅                 | ✅                | ✅                                            |
-| FaceTime           | ✅                 | —                 | —                                             |
-| WhatsApp           | ✅                 | ❌                | ✅                                            |
-| Zoom               | ✅                 | ❌                | ✅ (self-managed ConnectionService)           |
-| Microsoft Teams    | ✅                 | ❌                | ✅                                            |
-| Google Meet        | ✅                 | ❌                | ✅                                            |
-| Telegram           | ✅                 | ❌                | ✅                                            |
-| Signal             | ✅                 | ❌                | ✅                                            |
+| App             | iOS | Android PSTN mode | Android VoIP mode (opt-in)          |
+| --------------- | --- | ----------------- | ----------------------------------- |
+| Cellular / PSTN | ✅  | ✅                | ✅                                  |
+| FaceTime        | ✅  | —                 | —                                   |
+| WhatsApp        | ✅  | ❌                | ✅                                  |
+| Zoom            | ✅  | ❌                | ✅ (self-managed ConnectionService) |
+| Microsoft Teams | ✅  | ❌                | ✅                                  |
+| Google Meet     | ✅  | ❌                | ✅                                  |
+| Telegram        | ✅  | ❌                | ✅                                  |
+| Signal          | ✅  | ❌                | ✅                                  |
 
 ---
 
 ## 🧩 Supported Platforms
 
-| Platform             | Status                                                                                                                        |
-| -------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| **iOS**              | ✅ Fully Supported                                                                                                            |
-| **Android**          | ✅ Fully Supported (PSTN default, VoIP opt-in)                                                                                |
-| **iOS Simulator**    | ⚠️ Partial — `CXCallObserver` does not fire for cellular. Test on a real device.                                              |
-| **Android Emulator** | ⚠️ Partial — cellular via emulator console works; VoIP apps are hit-and-miss. Test on real device.                            |
+| Platform             | Status                                                                                             |
+| -------------------- | -------------------------------------------------------------------------------------------------- |
+| **iOS**              | ✅ Fully Supported                                                                                 |
+| **Android**          | ✅ Fully Supported (PSTN default, VoIP opt-in)                                                     |
+| **iOS Simulator**    | ⚠️ Partial — `CXCallObserver` does not fire for cellular. Test on a real device.                   |
+| **Android Emulator** | ⚠️ Partial — cellular via emulator console works; VoIP apps are hit-and-miss. Test on real device. |
 
 ---
 

@@ -8,7 +8,7 @@
 /**
  * Represents the JS union `CallType`, backed by a C++ enum.
  */
-public typealias CallType = margelo.nitro.calldetector.CallType
+public typealias CallType = margelo.nitro.nitrocalldetector.CallType
 
 public extension CallType {
   /**

@@ -9,13 +9,13 @@
 
 // Forward declarations of C++ defined types
 // Forward declaration of `CallInfo` to properly resolve imports.
-namespace margelo::nitro::calldetector { struct CallInfo; }
+namespace margelo::nitro::nitrocalldetector { struct CallInfo; }
 // Forward declaration of `CallState` to properly resolve imports.
-namespace margelo::nitro::calldetector { enum class CallState; }
+namespace margelo::nitro::nitrocalldetector { enum class CallState; }
 // Forward declaration of `CallType` to properly resolve imports.
-namespace margelo::nitro::calldetector { enum class CallType; }
+namespace margelo::nitro::nitrocalldetector { enum class CallType; }
 // Forward declaration of `HybridNitroCallDetectorSpec` to properly resolve imports.
-namespace margelo::nitro::calldetector { class HybridNitroCallDetectorSpec; }
+namespace margelo::nitro::nitrocalldetector { class HybridNitroCallDetectorSpec; }
 
 // Forward declarations of Swift defined types
 // Forward declaration of `HybridNitroCallDetectorSpec_cxx` to properly resolve imports.
@@ -38,7 +38,7 @@ namespace NitroCallDetector { class HybridNitroCallDetectorSpec_cxx; }
  * Contains specialized versions of C++ templated types so they can be accessed from Swift,
  * as well as helper functions to interact with those C++ types from Swift.
  */
-namespace margelo::nitro::calldetector::bridge::swift {
+namespace margelo::nitro::nitrocalldetector::bridge::swift {
 
   // pragma MARK: std::optional<std::string>
   /**
@@ -164,4 +164,4 @@ namespace margelo::nitro::calldetector::bridge::swift {
     return Result<std::function<void()>>::withError(error);
   }
 
-} // namespace margelo::nitro::calldetector::bridge::swift
+} // namespace margelo::nitro::nitrocalldetector::bridge::swift

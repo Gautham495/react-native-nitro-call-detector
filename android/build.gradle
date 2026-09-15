@@ -2,7 +2,7 @@ buildscript {
   ext.NitroCallDetector = [
     kotlinVersion: "2.0.21",
     minSdkVersion: 24,
-    compileSdkVersion: 36
+    compileSdkVersion: 37
   ]
 
   ext.getExtOrDefault = { prop ->

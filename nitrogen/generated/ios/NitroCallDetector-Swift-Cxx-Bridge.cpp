@@ -12,7 +12,7 @@
 #include "NitroCallDetector-Swift-Cxx-Umbrella.hpp"
 #include <NitroModules/NitroDefines.hpp>
 
-namespace margelo::nitro::calldetector::bridge::swift {
+namespace margelo::nitro::nitrocalldetector::bridge::swift {
 
   // pragma MARK: std::function<void()>
   Func_void create_Func_void(void* NON_NULL swiftClosureWrapper) noexcept {
@@ -33,10 +33,10 @@ namespace margelo::nitro::calldetector::bridge::swift {
   // pragma MARK: std::shared_ptr<HybridNitroCallDetectorSpec>
   std::shared_ptr<HybridNitroCallDetectorSpec> create_std__shared_ptr_HybridNitroCallDetectorSpec_(void* NON_NULL swiftUnsafePointer) noexcept {
     NitroCallDetector::HybridNitroCallDetectorSpec_cxx swiftPart = NitroCallDetector::HybridNitroCallDetectorSpec_cxx::fromUnsafe(swiftUnsafePointer);
-    return std::make_shared<margelo::nitro::calldetector::HybridNitroCallDetectorSpecSwift>(swiftPart);
+    return std::make_shared<margelo::nitro::nitrocalldetector::HybridNitroCallDetectorSpecSwift>(swiftPart);
   }
   void* NON_NULL get_std__shared_ptr_HybridNitroCallDetectorSpec_(std__shared_ptr_HybridNitroCallDetectorSpec_ cppType) {
-    std::shared_ptr<margelo::nitro::calldetector::HybridNitroCallDetectorSpecSwift> swiftWrapper = std::dynamic_pointer_cast<margelo::nitro::calldetector::HybridNitroCallDetectorSpecSwift>(cppType);
+    std::shared_ptr<margelo::nitro::nitrocalldetector::HybridNitroCallDetectorSpecSwift> swiftWrapper = std::dynamic_pointer_cast<margelo::nitro::nitrocalldetector::HybridNitroCallDetectorSpecSwift>(cppType);
     #ifdef NITRO_DEBUG
     if (swiftWrapper == nullptr) [[unlikely]] {
       throw std::runtime_error("Class \"HybridNitroCallDetectorSpec\" is not implemented in Swift!");
@@ -46,4 +46,4 @@ namespace margelo::nitro::calldetector::bridge::swift {
     return swiftPart.toUnsafe();
   }
 
-} // namespace margelo::nitro::calldetector::bridge::swift
+} // namespace margelo::nitro::nitrocalldetector::bridge::swift

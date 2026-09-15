@@ -7,5 +7,5 @@
 
 #include "HybridNitroCallDetectorSpecSwift.hpp"
 
-namespace margelo::nitro::calldetector {
-} // namespace margelo::nitro::calldetector
+namespace margelo::nitro::nitrocalldetector {
+} // namespace margelo::nitro::nitrocalldetector

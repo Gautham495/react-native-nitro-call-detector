@@ -14,18 +14,18 @@
 
 
 
-namespace margelo::nitro::calldetector {
+namespace margelo::nitro::nitrocalldetector {
 
   using namespace facebook;
 
   class JHybridNitroCallDetectorSpec: public virtual HybridNitroCallDetectorSpec, public virtual JHybridObject {
   public:
     struct JavaPart: public jni::JavaClass<JavaPart, JHybridObject::JavaPart> {
-      static constexpr auto kJavaDescriptor = "Lcom/margelo/nitro/calldetector/HybridNitroCallDetectorSpec;";
+      static constexpr auto kJavaDescriptor = "Lcom/margelo/nitro/nitrocalldetector/HybridNitroCallDetectorSpec;";
       std::shared_ptr<JHybridNitroCallDetectorSpec> getJHybridNitroCallDetectorSpec();
     };
     struct CxxPart: public jni::HybridClass<CxxPart, JHybridObject::CxxPart> {
-      static constexpr auto kJavaDescriptor = "Lcom/margelo/nitro/calldetector/HybridNitroCallDetectorSpec$CxxPart;";
+      static constexpr auto kJavaDescriptor = "Lcom/margelo/nitro/nitrocalldetector/HybridNitroCallDetectorSpec$CxxPart;";
       static jni::local_ref<jhybriddata> initHybrid(jni::alias_ref<jhybridobject> jThis);
       static void registerNatives();
       using HybridBase::HybridBase;
@@ -64,4 +64,4 @@ namespace margelo::nitro::calldetector {
     jni::global_ref<JHybridNitroCallDetectorSpec::JavaPart> _javaPart;
   };
 
-} // namespace margelo::nitro::calldetector
+} // namespace margelo::nitro::nitrocalldetector

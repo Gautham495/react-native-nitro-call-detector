@@ -8,7 +8,7 @@
 /**
  * Represents the JS union `CallState`, backed by a C++ enum.
  */
-public typealias CallState = margelo.nitro.calldetector.CallState
+public typealias CallState = margelo.nitro.nitrocalldetector.CallState
 
 public extension CallState {
   /**

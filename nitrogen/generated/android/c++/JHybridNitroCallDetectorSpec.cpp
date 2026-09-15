@@ -8,11 +8,11 @@
 #include "JHybridNitroCallDetectorSpec.hpp"
 
 // Forward declaration of `CallInfo` to properly resolve imports.
-namespace margelo::nitro::calldetector { struct CallInfo; }
+namespace margelo::nitro::nitrocalldetector { struct CallInfo; }
 // Forward declaration of `CallType` to properly resolve imports.
-namespace margelo::nitro::calldetector { enum class CallType; }
+namespace margelo::nitro::nitrocalldetector { enum class CallType; }
 // Forward declaration of `CallState` to properly resolve imports.
-namespace margelo::nitro::calldetector { enum class CallState; }
+namespace margelo::nitro::nitrocalldetector { enum class CallState; }
 
 #include "CallInfo.hpp"
 #include <vector>
@@ -28,7 +28,7 @@ namespace margelo::nitro::calldetector { enum class CallState; }
 #include <NitroModules/JNICallable.hpp>
 #include "JFunc_void_CallInfo.hpp"
 
-namespace margelo::nitro::calldetector {
+namespace margelo::nitro::nitrocalldetector {
 
   std::shared_ptr<JHybridNitroCallDetectorSpec> JHybridNitroCallDetectorSpec::JavaPart::getJHybridNitroCallDetectorSpec() {
     auto hybridObject = JHybridObject::JavaPart::getJHybridObject();
@@ -104,4 +104,4 @@ namespace margelo::nitro::calldetector {
     }();
   }
 
-} // namespace margelo::nitro::calldetector
+} // namespace margelo::nitro::nitrocalldetector

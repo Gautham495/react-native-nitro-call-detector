@@ -13,7 +13,7 @@
 #include <functional>
 #include <NitroModules/JNICallable.hpp>
 
-namespace margelo::nitro::calldetector {
+namespace margelo::nitro::nitrocalldetector {
 
   using namespace facebook;
 
@@ -23,7 +23,7 @@ namespace margelo::nitro::calldetector {
    */
   struct JFunc_void: public jni::JavaClass<JFunc_void> {
   public:
-    static constexpr auto kJavaDescriptor = "Lcom/margelo/nitro/calldetector/Func_void;";
+    static constexpr auto kJavaDescriptor = "Lcom/margelo/nitro/nitrocalldetector/Func_void;";
 
   public:
     /**
@@ -59,7 +59,7 @@ namespace margelo::nitro::calldetector {
     }
 
   public:
-    static constexpr auto kJavaDescriptor = "Lcom/margelo/nitro/calldetector/Func_void_cxx;";
+    static constexpr auto kJavaDescriptor = "Lcom/margelo/nitro/nitrocalldetector/Func_void_cxx;";
     static void registerNatives() {
       registerHybrid({makeNativeMethod("invoke_cxx", JFunc_void_cxx::invoke_cxx)});
     }
@@ -72,4 +72,4 @@ namespace margelo::nitro::calldetector {
     std::function<void()> _func;
   };
 
-} // namespace margelo::nitro::calldetector
+} // namespace margelo::nitro::nitrocalldetector

@@ -10,17 +10,17 @@ import NitroModules
 // TODO: Use empty enums once Swift supports exporting them as namespaces
 //       See: https://github.com/swiftlang/swift/pull/83616
 public final class NitroCallDetectorAutolinking {
-  public typealias bridge = margelo.nitro.calldetector.bridge.swift
+  public typealias bridge = margelo.nitro.nitrocalldetector.bridge.swift
 
-  public static func createCallDetector() -> bridge.std__shared_ptr_HybridCallDetectorSpec_ {
-    let hybridObject = HybridCallDetector()
-    return { () -> bridge.std__shared_ptr_HybridCallDetectorSpec_ in
+  public static func createNitroCallDetector() -> bridge.std__shared_ptr_HybridNitroCallDetectorSpec_ {
+    let hybridObject = HybridNitroCallDetector()
+    return { () -> bridge.std__shared_ptr_HybridNitroCallDetectorSpec_ in
       let __cxxWrapped = hybridObject.getCxxWrapper()
       return __cxxWrapped.getCxxPart()
     }()
   }
   
-  public static func isCallDetectorRecyclable() -> Bool {
-    return HybridCallDetector.self is any RecyclableView.Type
+  public static func isNitroCallDetectorRecyclable() -> Bool {
+    return HybridNitroCallDetector.self is any RecyclableView.Type
   }
 }

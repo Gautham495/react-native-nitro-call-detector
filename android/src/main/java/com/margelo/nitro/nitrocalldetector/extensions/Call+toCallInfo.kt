@@ -2,8 +2,6 @@ package com.margelo.nitro.nitrocalldetector.extensions
 
 import android.telecom.Call
 import com.margelo.nitro.nitrocalldetector.CallInfo
-import com.margelo.nitro.nitrocalldetector.CallState
-import com.margelo.nitro.nitrocalldetector.CallType
 
 /**
  * Converts a telecom `Call` into a `CallInfo` snapshot.
@@ -31,11 +29,11 @@ internal fun Call.toCallInfo(overrideState: Int? = null): CallInfo {
   }
   return CallInfo(
     id = this.hashCode().toString(),
-    type = CallType.fromSourceApp(sourceApp),
-    state = CallState.fromTelecomState(state),
+    type = callTypeFromSourceApp(sourceApp),
+    state = callStateFromTelecomState(state),
     remoteHandle = remoteHandle,
     sourceApp = sourceApp,
     startedAt = startedAt,
-    connectedAt = connectedAt
+    connectedAt = connectedAt,
   )
 }

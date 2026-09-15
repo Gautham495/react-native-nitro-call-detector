@@ -18,42 +18,41 @@
 #include "JHybridNitroCallDetectorSpec.hpp"
 #include "JFunc_void.hpp"
 #include "JFunc_void_CallInfo.hpp"
-#include "JHybridCallDetectorSpec.hpp"
 #include <NitroModules/DefaultConstructableObject.hpp>
 
-namespace margelo::nitro::calldetector {
+namespace margelo::nitro::nitrocalldetector {
 
 int initialize(JavaVM* vm) {
   return facebook::jni::initialize(vm, []() {
-    ::margelo::nitro::calldetector::registerAllNatives();
+    ::margelo::nitro::nitrocalldetector::registerAllNatives();
   });
 }
 
-struct JHybridCallDetectorSpecImpl: public jni::JavaClass<JHybridCallDetectorSpecImpl, JHybridCallDetectorSpec::JavaPart> {
-  static constexpr auto kJavaDescriptor = "Lcom/margelo/nitro/calldetector/HybridCallDetector;";
-  static std::shared_ptr<JHybridCallDetectorSpec> create() {
-    static const auto constructorFn = javaClassStatic()->getConstructor<JHybridCallDetectorSpecImpl::javaobject()>();
-    jni::local_ref<JHybridCallDetectorSpec::JavaPart> javaPart = javaClassStatic()->newObject(constructorFn);
-    return javaPart->getJHybridCallDetectorSpec();
+struct JHybridNitroCallDetectorSpecImpl: public jni::JavaClass<JHybridNitroCallDetectorSpecImpl, JHybridNitroCallDetectorSpec::JavaPart> {
+  static constexpr auto kJavaDescriptor = "Lcom/margelo/nitro/nitrocalldetector/HybridNitroCallDetector;";
+  static std::shared_ptr<JHybridNitroCallDetectorSpec> create() {
+    static const auto constructorFn = javaClassStatic()->getConstructor<JHybridNitroCallDetectorSpecImpl::javaobject()>();
+    jni::local_ref<JHybridNitroCallDetectorSpec::JavaPart> javaPart = javaClassStatic()->newObject(constructorFn);
+    return javaPart->getJHybridNitroCallDetectorSpec();
   }
 };
 
 void registerAllNatives() {
   using namespace margelo::nitro;
-  using namespace margelo::nitro::calldetector;
+  using namespace margelo::nitro::nitrocalldetector;
 
   // Register native JNI methods
-  margelo::nitro::calldetector::JHybridNitroCallDetectorSpec::CxxPart::registerNatives();
-  margelo::nitro::calldetector::JFunc_void_cxx::registerNatives();
-  margelo::nitro::calldetector::JFunc_void_CallInfo_cxx::registerNatives();
+  margelo::nitro::nitrocalldetector::JHybridNitroCallDetectorSpec::CxxPart::registerNatives();
+  margelo::nitro::nitrocalldetector::JFunc_void_cxx::registerNatives();
+  margelo::nitro::nitrocalldetector::JFunc_void_CallInfo_cxx::registerNatives();
 
   // Register Nitro Hybrid Objects
   HybridObjectRegistry::registerHybridObjectConstructor(
-    "CallDetector",
+    "NitroCallDetector",
     []() -> std::shared_ptr<HybridObject> {
-      return JHybridCallDetectorSpecImpl::create();
+      return JHybridNitroCallDetectorSpecImpl::create();
     }
   );
 }
 
-} // namespace margelo::nitro::calldetector
+} // namespace margelo::nitro::nitrocalldetector

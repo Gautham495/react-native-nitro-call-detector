@@ -10,10 +10,10 @@ import NitroModules
 /**
  * Represents an instance of `CallInfo`, backed by a C++ struct.
  */
-public typealias CallInfo = margelo.nitro.calldetector.CallInfo
+public typealias CallInfo = margelo.nitro.nitrocalldetector.CallInfo
 
 public extension CallInfo {
-  private typealias bridge = margelo.nitro.calldetector.bridge.swift
+  private typealias bridge = margelo.nitro.nitrocalldetector.bridge.swift
 
   /**
    * Create a new instance of `CallInfo`.
