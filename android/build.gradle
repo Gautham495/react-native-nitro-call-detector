@@ -1,27 +1,23 @@
 buildscript {
-  ext.NitroCallDetector = [
-    kotlinVersion: "2.0.21",
-    minSdkVersion: 24,
-    compileSdkVersion: 37
-  ]
-
-  ext.getExtOrDefault = { prop ->
-    if (rootProject.ext.has(prop)) {
-      return rootProject.ext.get(prop)
+  // Only needed when this library is built standalone.
+  if (project == rootProject) {
+    repositories {
+      google()
+      mavenCentral()
     }
-
-    return NitroCallDetector[prop]
+    dependencies {
+      classpath "com.android.tools.build:gradle:8.7.2"
+      classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:${project.properties['NitroCallDetector_kotlinVersion']}"
+    }
   }
+}
 
-  repositories {
-    google()
-    mavenCentral()
-  }
+def getExtOrDefault(prop) {
+  return rootProject.ext.has(prop) ? rootProject.ext.get(prop) : project.properties["NitroCallDetector_" + prop]
+}
 
-  dependencies {
-    classpath "com.android.tools.build:gradle:8.7.2"
-    classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:${getExtOrDefault('kotlinVersion')}"
-  }
+def getExtOrIntegerDefault(prop) {
+  return rootProject.ext.has(prop) ? rootProject.ext.get(prop) : (project.properties["NitroCallDetector_" + prop]).toInteger()
 }
 
 def reactNativeArchitectures() {
@@ -35,7 +31,7 @@ if (project.extensions.findByName("kotlin") == null) {
   apply plugin: "kotlin-android"
 }
 
-apply from: '../nitrogen/generated/android/NitroCallDetector+autolinking.gradle'
+apply from: '../nitrogen/generated/android/nitrocalldetector+autolinking.gradle'
 
 apply plugin: "com.facebook.react"
 
@@ -46,7 +42,7 @@ android {
   compileSdkVersion getExtOrIntegerDefault("compileSdkVersion")
 
   defaultConfig {
-    minSdkVersion getExtOrDefault("minSdkVersion")
+    minSdkVersion getExtOrIntegerDefault("minSdkVersion")
 
     externalNativeBuild {
       cmake {
@@ -64,10 +60,6 @@ android {
         }
       }
     }
-  }
-
-  if (rootProject.ext.has("ndkVersion")) {
-    ndkVersion rootProject.ext.ndkVersion
   }
 
   externalNativeBuild {
