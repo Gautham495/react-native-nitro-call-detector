@@ -1,0 +1,23 @@
+{
+  "cxxNamespace": ["nitrocalldetector"],
+  "ios": {
+    "iosModuleName": "NitroCallDetector"
+  },
+  "android": {
+    "androidNamespace": ["nitrocalldetector"],
+    "androidCxxLibName": "nitrocalldetector"
+  },
+  "autolinking": {
+    "NitroCallDetector": {
+      "ios": {
+        "language": "swift",
+        "implementationClassName": "NitroCallDetector"
+      },
+      "android": {
+        "language": "kotlin",
+        "implementationClassName": "NitroCallDetector"
+      }
+    }
+  },
+  "ignorePaths": ["node_modules"]
+}
