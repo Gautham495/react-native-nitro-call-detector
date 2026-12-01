@@ -22,6 +22,7 @@
 > - PSTN detection on both platforms with **zero manifest surgery on iOS** and **one permission on Android** (`READ_PHONE_STATE`, non-restricted, no Play Console approval needed)
 > - `state` transitions: `incoming → dialing → connected → disconnected`, exactly one event per transition
 > - Synchronous `isInCall()` and `getActiveCalls()` — safe to read from render
+> - **Calls already in progress are detected** — open the app mid-call, or come back to it after it was suspended, and the call is there. Both platforms re-check the OS's own call state at startup, on every read, and (iOS) whenever the app becomes active
 > - `addCallListener(cb)` returns an unsubscribe closure — no `removeListener` string keys, no leaks
 > - **Uses `TelephonyCallback` on Android** (API 31+) with a `PhoneStateListener` fallback on older devices — modern APIs, not deprecated ones
 > - No `InCallService`, no calling-app intent filter, no restricted permissions
@@ -78,20 +79,21 @@ Then follow **[Android setup](./docs/android-setup.md)** to add the manifest dec
 
 ## 🧠 Overview
 
-| Feature                   | Implementation                                                                                                                       |
-| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| iOS backend               | `CXCallObserver` on the main queue                                                                                                   |
-| Android backend (PSTN)    | `TelephonyCallback` (API 31+) / `PhoneStateListener` (older)                                                                         |
-| Android backend (VoIP)    | `InCallService`, **opt-in via host app manifest**                                                                                    |
-| PSTN detection            | ✅ Both platforms, no manifest changes on iOS                                                                                        |
-| VoIP detection            | ✅ iOS (bundled with PSTN via CallKit) · ✅ Android with manifest opt-in                                                             |
-| Source app identification | Android VoIP mode only — package name of the hosting app                                                                             |
-| State transitions         | `incoming` → `dialing` → `connected` → `disconnected`, one event each                                                                |
-| Sync queries              | `isInCall()`, `getActiveCalls()` — safe from render                                                                                  |
-| Event stream              | `addCallListener(cb) → unsubscribe`, JS-thread delivery                                                                              |
-| Runtime permissions       | Handled by the host app (`PermissionsAndroid` etc). Library provides `refreshPermissions()` to reactivate the backend after a grant. |
-| Library manifest          | Empty. Nothing is added to your app unless you declare it yourself.                                                                  |
-| Threading                 | One owner thread per platform, no locks, no JS-thread blocking                                                                       |
+| Feature                   | Implementation                                                                                                                                                                                  |
+| ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| iOS backend               | `CXCallObserver` on the main queue                                                                                                                                                              |
+| Android backend (PSTN)    | `TelephonyCallback` (API 31+) / `PhoneStateListener` (older)                                                                                                                                    |
+| Android backend (VoIP)    | `InCallService`, **opt-in via host app manifest**                                                                                                                                               |
+| PSTN detection            | ✅ Both platforms, no manifest changes on iOS                                                                                                                                                   |
+| VoIP detection            | ✅ iOS (bundled with PSTN via CallKit) · ✅ Android with manifest opt-in                                                                                                                        |
+| Source app identification | Android VoIP mode only — package name of the hosting app                                                                                                                                        |
+| State transitions         | `incoming` → `dialing` → `connected` → `disconnected`, one event each                                                                                                                           |
+| Sync queries              | `isInCall()`, `getActiveCalls()` — safe from render                                                                                                                                             |
+| Event stream              | `addCallListener(cb) → unsubscribe`, JS-thread delivery                                                                                                                                         |
+| Runtime permissions       | Handled by the host app (`PermissionsAndroid` etc). Library provides `refreshPermissions()` to reactivate the backend after a grant.                                                            |
+| Library manifest          | Empty. Nothing is added to your app unless you declare it yourself.                                                                                                                             |
+| Cold launch / resume      | State is reconciled against the OS (`CXCallObserver.calls` on iOS, `TelephonyManager` call state on Android), not just the event stream. Anything discovered late is also emitted to listeners. |
+| Threading                 | Spec methods run on the JS thread, OS callbacks on native threads; shared state is lock-guarded. Listener events are never delivered re-entrantly from a getter.                                |
 
 ---
 
@@ -179,23 +181,44 @@ CallDetector.addCallListener((call) => {
 
 ### React hook
 
+Treat native as the source of truth: re-read `getActiveCalls()` on every event instead of applying the event payload. That way a second call ending never blanks a call that is still live, and a call that was already in progress when the app opened shows up.
+
 ```ts
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
+import { AppState } from 'react-native';
 import { CallDetector, type CallInfo } from 'react-native-nitro-call-detector';
 
 export function useActiveCall(): CallInfo | null {
   const [call, setCall] = useState<CallInfo | null>(null);
 
-  useEffect(() => {
-    setCall(CallDetector.getActiveCalls()[0] ?? null);
-    return CallDetector.addCallListener((next) => {
-      setCall(next.state === 'disconnected' ? null : next);
-    });
+  const sync = useCallback(() => {
+    // Oldest active call first. Never contains disconnected calls.
+    const [current = null] = CallDetector.getActiveCalls();
+    setCall((prev) =>
+      prev?.id === current?.id && prev?.state === current?.state
+        ? prev
+        : current
+    );
   }, []);
+
+  useEffect(() => {
+    sync(); // the call may already exist at mount time
+    const unsubscribe = CallDetector.addCallListener(sync);
+    const appState = AppState.addEventListener('change', (next) => {
+      if (next === 'active') sync();
+    });
+    return () => {
+      unsubscribe();
+      appState.remove();
+    };
+  }, [sync]);
 
   return call;
 }
 ```
+
+> [!NOTE]
+> On iOS, `CXCallObserver` only delivers events while your app is executing. If a call starts or ends while the app is suspended, you hear about it when the app next becomes active — not at the moment it happened. For a call discovered late, `startedAt` is the time it was discovered.
 
 ---
 

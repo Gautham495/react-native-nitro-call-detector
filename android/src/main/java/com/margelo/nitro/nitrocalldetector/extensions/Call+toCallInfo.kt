@@ -17,12 +17,13 @@ internal fun Call.toCallInfo(overrideState: Int? = null): CallInfo {
   val accountHandle = details.accountHandle
   val sourceApp = accountHandle?.componentName?.packageName
   val remoteHandle = details.handle?.schemeSpecificPart
-  val startedAt = if (details.connectTimeMillis > 0) {
-    details.connectTimeMillis.toDouble()
+  // When the call object was created — stable across updates, unlike "now".
+  val startedAt = if (details.creationTimeMillis > 0) {
+    details.creationTimeMillis.toDouble()
   } else {
     System.currentTimeMillis().toDouble()
   }
-  val connectedAt = if (state == Call.STATE_ACTIVE && details.connectTimeMillis > 0) {
+  val connectedAt = if (details.connectTimeMillis > 0) {
     details.connectTimeMillis.toDouble()
   } else {
     null

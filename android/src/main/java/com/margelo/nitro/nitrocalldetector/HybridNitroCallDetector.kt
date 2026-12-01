@@ -1,12 +1,10 @@
 package com.margelo.nitro.nitrocalldetector
 
-import android.Manifest
-import android.content.pm.PackageManager
 import android.util.Log
 import androidx.annotation.Keep
-import androidx.core.content.ContextCompat
 import com.facebook.proguard.annotations.DoNotStrip
 import com.margelo.nitro.NitroModules
+import java.lang.ref.WeakReference
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.atomic.AtomicInteger
 
@@ -27,42 +25,36 @@ class HybridNitroCallDetector : HybridNitroCallDetectorSpec() {
 
   private val listeners = ConcurrentHashMap<Int, (CallInfo) -> Unit>()
   private val nextListenerId = AtomicInteger(0)
-  private val telephony: TelephonyBackend?
 
   init {
     val context = NitroModules.applicationContext
-    telephony = if (context != null) TelephonyBackend(context) else null
-
-    if (telephony != null) {
-      if (telephony.hasReadPhoneState()) {
-        telephony.start()
-      } else {
-        Log.w(
-          TAG,
-          "READ_PHONE_STATE not granted. PSTN detection is off until " +
-            "the host app declares the permission in AndroidManifest.xml " +
-            "and grants it at runtime. See docs/android-setup.md."
-        )
-      }
+    if (context == null || !TelephonyBackend.start(context)) {
+      Log.w(
+        TAG,
+        "READ_PHONE_STATE not granted. PSTN detection is off until " +
+          "the host app declares the permission in AndroidManifest.xml " +
+          "and grants it at runtime. See docs/android-setup.md."
+      )
     }
 
-    CallRegistry.subscribe(::onCallChanged)
+    // The registry is process-wide and outlives this object (e.g. across
+    // a JS reload), so subscribe weakly and self-remove once collected.
+    CallRegistry.subscribe(WeakSubscriber(this))
   }
 
   override fun isInCall(): Boolean {
+    TelephonyBackend.reconcile()
     return CallRegistry.hasActiveCalls()
   }
 
   override fun getActiveCalls(): Array<CallInfo> {
+    TelephonyBackend.reconcile()
     return CallRegistry.snapshot().toTypedArray()
   }
 
   override fun hasRequiredPermissions(): Boolean {
     val context = NitroModules.applicationContext ?: return false
-    return ContextCompat.checkSelfPermission(
-      context,
-      Manifest.permission.READ_PHONE_STATE
-    ) == PackageManager.PERMISSION_GRANTED
+    return TelephonyBackend.hasReadPhoneState(context)
   }
 
   override fun addCallListener(callback: (CallInfo) -> Unit): () -> Unit {
@@ -72,23 +64,33 @@ class HybridNitroCallDetector : HybridNitroCallDetectorSpec() {
   }
 
   /**
-   * Retry starting the Telephony backend. Call this from JS after
-   * the host app requests `READ_PHONE_STATE` and the user grants it —
-   * otherwise PSTN events will not start flowing until the next app
-   * launch. No-op if already started or if the permission is still
-   * missing.
+   * Start the Telephony backend if it isn't running yet. Call this from
+   * JS after the host app requests `READ_PHONE_STATE` and the user grants
+   * it — otherwise PSTN events will not start flowing until the next app
+   * launch. Safe to call any number of times.
    */
   override fun refreshPermissions(): Boolean {
-    val backend = telephony ?: return false
-    if (!backend.hasReadPhoneState()) return false
-    backend.start()
-    return true
+    val context = NitroModules.applicationContext ?: return false
+    return TelephonyBackend.start(context)
   }
 
   private fun onCallChanged(info: CallInfo) {
     val snapshot = listeners.values.toList()
     for (listener in snapshot) {
       listener(info)
+    }
+  }
+
+  private class WeakSubscriber(owner: HybridNitroCallDetector) : (CallInfo) -> Unit {
+    private val ownerRef = WeakReference(owner)
+
+    override fun invoke(info: CallInfo) {
+      val owner = ownerRef.get()
+      if (owner == null) {
+        CallRegistry.unsubscribe(this)
+      } else {
+        owner.onCallChanged(info)
+      }
     }
   }
 

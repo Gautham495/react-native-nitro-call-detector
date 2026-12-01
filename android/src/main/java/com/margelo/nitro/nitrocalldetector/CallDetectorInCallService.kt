@@ -32,6 +32,7 @@ class CallDetectorInCallService : InCallService() {
     super.onCallAdded(call)
     val callback = object : Call.Callback() {
       override fun onStateChanged(call: Call, state: Int) {
+        // The registry turns a DISCONNECTED state into a removal.
         CallRegistry.put(call.toCallInfo(overrideState = state))
       }
 
@@ -48,5 +49,18 @@ class CallDetectorInCallService : InCallService() {
     super.onCallRemoved(call)
     callbacks.remove(call)?.let { call.unregisterCallback(it) }
     CallRegistry.remove(call.toCallInfo(overrideState = Call.STATE_DISCONNECTED))
+  }
+
+  /**
+   * If telecom tears the service down without sending `onCallRemoved`
+   * for every call, don't leave those calls stuck as "active".
+   */
+  override fun onDestroy() {
+    for ((call, callback) in callbacks) {
+      call.unregisterCallback(callback)
+      CallRegistry.remove(call.toCallInfo(overrideState = Call.STATE_DISCONNECTED))
+    }
+    callbacks.clear()
+    super.onDestroy()
   }
 }
