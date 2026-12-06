@@ -1,6 +1,6 @@
 {
   "name": "react-native-nitro-call-detector",
-  "version": "2.0.0",
+  "version": "2.0.2",
   "description": "React Native Nitro Module for detecting phone calls on iOS and Android — cellular (PSTN) by default, with opt-in VoIP detection (CallKit / ConnectionService) for WhatsApp, Zoom, Teams, Google Meet and friends. Zero manifest declarations by default. Built for meeting-notes apps, compliance recorders, and anything else that needs to know when the user is on a call.",
   "main": "./lib/module/index.js",
   "types": "./lib/typescript/src/index.d.ts",
